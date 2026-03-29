@@ -20,16 +20,24 @@ export default function DatabaseClient({ extractedData, documents, logs, claimsM
            name: pName,
            // Generate a mock Admission Number based on name hashing for demo consistency, 
            // or use one if it was somehow in the DB.
-           admission_id: `ADM-${Math.abs(pName.split('').reduce((a,b)=>{a=((a<<5)-a)+b.charCodeAt(0);return a&a},0)).toString().substring(0, 6)}`,
+           admission_id: data.admission_number || `ADM-${Math.abs(pName.split('').reduce((a,b)=>{a=((a<<5)-a)+b.charCodeAt(0);return a&a},0)).toString().substring(0, 6)}`,
            records: [],
            total_billed: 0,
            total_approved: 0,
            total_paid: 0,
+           vitals: data.vitals || null,
+           fhir_data: data.fhir_data || null,
+           feedback: data.feedback || null,
            documents: [],
            claims: [],
            latest_status: 'pending'
         };
       }
+      
+      if (data.admission_number) groups[pName].admission_id = data.admission_number;
+      if (data.vitals && Object.keys(data.vitals).length > 0) groups[pName].vitals = data.vitals;
+      if (data.fhir_data) groups[pName].fhir_data = data.fhir_data;
+      if (data.feedback) groups[pName].feedback = data.feedback;
       
       const claim = claimsMap[data.document_id];
       const doc = documents?.find(d => d.id === data.document_id);
@@ -172,6 +180,25 @@ export default function DatabaseClient({ extractedData, documents, logs, claimsM
                          </div>
                        ))}
                      </div>
+                     <div>
+                        {patient.vitals && (
+                          <div className="mb-4 bg-slate-900/50 p-4 rounded-xl border border-white/5">
+                            <p className="text-xs text-slate-500 font-mono mb-2 border-b border-white/5 pb-2">Latest Vitals</p>
+                            <div className="grid grid-cols-2 gap-2">
+                               {patient.vitals.heart_rate && <div><span className="text-[10px] uppercase text-slate-500 block">Heart Rate</span><span className="text-sm text-slate-200">{patient.vitals.heart_rate}</span></div>}
+                               {patient.vitals.blood_pressure && <div><span className="text-[10px] uppercase text-slate-500 block">Blood Pressure</span><span className="text-sm text-slate-200">{patient.vitals.blood_pressure}</span></div>}
+                               {patient.vitals.oxygen_saturation && <div><span className="text-[10px] uppercase text-slate-500 block">SpO2</span><span className="text-sm text-slate-200">{patient.vitals.oxygen_saturation}</span></div>}
+                               {patient.vitals.temperature && <div><span className="text-[10px] uppercase text-slate-500 block">Temp</span><span className="text-sm text-slate-200">{patient.vitals.temperature}</span></div>}
+                            </div>
+                          </div>
+                        )}
+                        {patient.feedback && (
+                           <div className="mb-4 bg-slate-900/50 p-4 rounded-xl border border-white/5">
+                             <p className="text-xs text-slate-500 font-mono mb-2 border-b border-white/5 pb-2">AI Clinical Feedback</p>
+                             <p className="text-sm text-indigo-300 italic">{patient.feedback}</p>
+                           </div>
+                        )}
+                     </div>
                   </div>
 
                   {/* Right Column: Claims & Documents */}
@@ -219,6 +246,20 @@ export default function DatabaseClient({ extractedData, documents, logs, claimsM
                           ))}
                        </div>
                      </div>
+                     
+                     {patient.fhir_data && (
+                       <div className="mt-6 border-t border-white/10 pt-6">
+                         <h4 className="text-sm font-bold text-orange-300 flex items-center gap-2 mb-4">
+                           <Database className="text-orange-400" size={16}/> FHIR Data Output
+                         </h4>
+                         <div className="bg-black/60 p-4 rounded-xl border border-white/5 shadow-inner overflow-hidden">
+                           <pre className="text-[10px] text-orange-200/80 font-mono w-full overflow-x-auto max-h-[150px] overflow-y-auto custom-scrollbar">
+                              {JSON.stringify(patient.fhir_data, null, 2)}
+                           </pre>
+                         </div>
+                       </div>
+                     )}
+                     
                   </div>
 
                 </div>

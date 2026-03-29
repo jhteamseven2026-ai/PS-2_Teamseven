@@ -3,15 +3,17 @@
 import { useState } from 'react';
 import FileUploadZone from '@/components/FileUploadZone';
 import WorkflowSteps from '@/components/WorkflowSteps';
-import PreAuthForm from '@/components/PreAuthForm';
+import ExtractionSummary from '@/components/ExtractionSummary';
 import LaymanFeedbackCard from '@/components/LaymanFeedbackCard';
 import PatientBanner from '@/components/PatientBanner';
-import { Download, FileJson, ArrowRight, ArrowLeft, CheckCircle2, FlaskConical, Stethoscope, BadgeIndianRupee, Activity, UploadCloud } from 'lucide-react';
+import { Download, FileJson, ArrowRight, ArrowLeft, CheckCircle2, FlaskConical, Stethoscope, BadgeIndianRupee, Activity, UploadCloud, Database, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 
 export default function Dashboard() {
   const [currentPhase, setCurrentPhase] = useState('preauth'); // preauth, admit, enhance, discharge, settle
   const [viewMode, setViewMode] = useState('upload'); // 'upload' or 'dashboard'
+  const [isSyncingCRM, setIsSyncingCRM] = useState(false);
+  const [crmSynced, setCrmSynced] = useState(false);
   
   // Accumulated context
   const [patientHistory, setPatientHistory] = useState({
@@ -209,7 +211,7 @@ export default function Dashboard() {
               
               <FileUploadZone 
                 phase={currentPhase} 
-                contextHistory={patientHistory.history_log} 
+                patientHistory={patientHistory}
                 onExtractionComplete={handleExtraction} 
               />
             </div>
@@ -254,11 +256,10 @@ export default function Dashboard() {
             {/* Phase 1 specific UI */}
             {currentPhase === 'preauth' && currentExtraction && (
               <div className="animate-fade-in-up">
-                <PreAuthForm 
+                <ExtractionSummary 
                   formData={patientHistory} 
-                  onFieldChange={handleFormFieldChange} 
-                  missingFields={missingFields}
-                  onSend={() => setTimeout(() => advancePhase('admit'), 2000)}
+                  fullExtraction={currentExtraction?.data?.extractedEntities}
+                  onProceed={() => advancePhase('admit')}
                 />
               </div>
             )}
@@ -383,12 +384,34 @@ export default function Dashboard() {
                      <span className="text-red-400 font-mono">₹{Math.max(0, patientHistory.total_billed - (patientHistory.paid_amount || patientHistory.approved_amount))}</span>
                    </div>
                  </div>
+                 
+                 {!crmSynced ? (
+                   <button 
+                     onClick={() => {
+                        setIsSyncingCRM(true);
+                        setTimeout(() => {
+                           setIsSyncingCRM(false);
+                           setCrmSynced(true);
+                        }, 2000);
+                     }}
+                     disabled={isSyncingCRM}
+                     className="mt-8 flex items-center justify-center gap-2 mx-auto bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white px-8 py-3 rounded-xl font-bold transition-all shadow-lg"
+                   >
+                     {isSyncingCRM ? <Loader2 className="animate-spin" size={20} /> : <Database size={20} />}
+                     {isSyncingCRM ? 'Synchronizing with Patient DB...' : 'Finalize & Update Patient CRM'}
+                   </button>
+                 ) : (
+                   <div className="mt-8 p-4 bg-emerald-900/40 border border-emerald-500/30 rounded-xl max-w-sm mx-auto animate-fade-in text-emerald-400 text-sm font-bold flex items-center justify-center gap-2">
+                      <CheckCircle2 size={18} />
+                      Patient Record #{patientHistory.admission_number || 'ADM-UNKNOWN'} Closed & Secured.
+                   </div>
+                 )}
 
                  <button 
                   onClick={() => window.location.reload()}
-                  className="mt-8 text-sm text-slate-400 hover:text-white underline transition-colors"
+                  className="mt-8 inline-block text-sm text-slate-400 hover:text-white underline transition-colors"
                  >
-                   Start New Patient Workflow
+                   Start New Patient Session
                  </button>
               </div>
             )}

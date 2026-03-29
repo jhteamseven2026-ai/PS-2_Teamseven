@@ -1,15 +1,15 @@
 const fs = require('fs');
-const pdfParse = require('pdf-parse');
+const { PDFDocument } = require('pdf-lib');
 
-async function testParse() {
-  try {
-    const dataBuffer = fs.readFileSync('sample_discharge_summary.pdf');
-    console.log("Buffer created:", dataBuffer instanceof Buffer, dataBuffer.length);
-    const data = await pdfParse(dataBuffer);
-    console.log("PDF parsed successfully. Characters extracted:", data.text.length);
-  } catch (error) {
-    console.error("PDF Parse Error:", error);
-  }
+async function testPdf() {
+  const bytes = fs.readFileSync('patient_admission_form.pdf');
+  const pdfDoc = await PDFDocument.load(bytes);
+  const form = pdfDoc.getForm();
+  const fields = form.getFields();
+  console.log("Found fields:", fields.length);
+  fields.forEach(f => {
+     console.log(f.getName(), f.constructor.name);
+  });
 }
 
-testParse();
+testPdf().catch(console.error);

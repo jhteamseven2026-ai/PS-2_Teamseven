@@ -1,17 +1,30 @@
 const { Client } = require('pg');
-const connectionString = 'postgresql://postgres:7%2C26.dNgf-Cf%2FpS@db.uibbwvddhamtlhnnjjti.supabase.co:5432/postgres';
-const client = new Client({ connectionString });
-async function alterDb() {
+
+const connectionString = 'postgresql://postgres:7%2C26.dNgf-Cf%2FpS@db.fdivzadlysdcjuuypicm.supabase.co:5432/postgres';
+
+const client = new Client({
+  connectionString,
+});
+
+async function alterDatabase() {
   try {
     await client.connect();
-    await client.query('ALTER TABLE claims ADD COLUMN IF NOT EXISTS billed_amount NUMERIC');
-    await client.query('ALTER TABLE claims ADD COLUMN IF NOT EXISTS approved_amount NUMERIC');
-    await client.query('ALTER TABLE claims ADD COLUMN IF NOT EXISTS paid_amount NUMERIC');
-    console.log('Columns added successfully.');
-  } catch (e) {
-    console.error(e);
+    console.log('Connected to Supabase PostgreSQL locally for altering schema.');
+
+    const schemaQuery = `
+      ALTER TABLE extracted_data ADD COLUMN IF NOT EXISTS admission_number TEXT;
+      ALTER TABLE extracted_data ADD COLUMN IF NOT EXISTS vitals JSONB;
+      ALTER TABLE extracted_data ADD COLUMN IF NOT EXISTS fhir_data JSONB;
+      ALTER TABLE extracted_data ADD COLUMN IF NOT EXISTS feedback TEXT;
+    `;
+
+    await client.query(schemaQuery);
+    console.log('Database tables altered successfully with new columns.');
+  } catch (err) {
+    console.error('Error altering the database:', err.stack);
   } finally {
     await client.end();
   }
 }
-alterDb();
+
+alterDatabase();

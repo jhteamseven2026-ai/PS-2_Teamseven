@@ -10,7 +10,7 @@ const PROCESSING_STEPS = [
   { id: 'done',      label: '✅ Complete' },
 ];
 
-export default function FileUploadZone({ onExtractionComplete, phase = 'none', contextHistory = null }) {
+export default function FileUploadZone({ onExtractionComplete, phase = 'none', patientHistory = null }) {
   const [isDragging, setIsDragging]   = useState(false);
   const [files, setFiles]             = useState([]);
   const [status, setStatus]           = useState('idle'); // idle | processing | success | error
@@ -47,7 +47,7 @@ export default function FileUploadZone({ onExtractionComplete, phase = 'none', c
       const formData = new FormData();
       filesArray.forEach(f => formData.append('documents', f));
       formData.append('phase', phase);
-      if (contextHistory) formData.append('contextHistory', JSON.stringify(contextHistory));
+      if (patientHistory) formData.append('patientHistory', JSON.stringify(patientHistory));
 
       const response = await fetch('/api/ingest', {
         method: 'POST',

@@ -147,3 +147,68 @@
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
+
+/* ========================================= */
+/* PRINT STYLES FOR PRE-AUTH PDF GENERATION  */
+/* ========================================= */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  
+  body {
+    background: white !important;
+    color: black !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Hide all dashboard elements by default during print */
+  body * {
+    visibility: hidden;
+  }
+  
+  /* Only show the printable area */
+  #printable-preauth-form, #printable-preauth-form * {
+    visibility: visible;
+  }
+
+  #printable-preauth-form {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .no-print, .no-print * {
+    display: none !important;
+  }
+
+  /* Flatten inputs for paper printing */
+  #printable-preauth-form input, #printable-preauth-form textarea {
+    border: none !important;
+    border-bottom: 1px solid #666 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: black !important;
+    box-shadow: none !important;
+    padding-left: 0 !important;
+    font-family: inherit !important;
+  }
+
+  #printable-preauth-form textarea {
+    resize: none !important;
+  }
+
+  #printable-preauth-form label {
+    color: black !important;
+    font-weight: bold !important;
+  }
+}
