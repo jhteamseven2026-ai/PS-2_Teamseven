@@ -48,11 +48,11 @@ export async function extractClinicalEntities(documentParts, apiKey, phase = 'no
         "oxygen_saturation": "number (e.g. 98), else null",
         "respiratory_rate": "number, else null"
       },
-      "conditions": [
-        { "condition": "name of diagnosis", "icd10_guess": "best guess ICD-10 code based on name, else null" }
+      "diagnoses": [
+        { "description": "name of diagnosis", "icd_10_code": "best guess ICD-10 code based on name, else null" }
       ],
       "procedures": [
-        { "procedure": "name of procedure performed", "cpt_guess": "best guess CPT code, else null" }
+        { "description": "name of procedure performed", "cpt_code": "best guess CPT code, else null" }
       ],
       "lab_results": [
         { "test_name": "name of lab test", "value": "test result value", "loinc_guess": "best guess LOINC code, else null" }

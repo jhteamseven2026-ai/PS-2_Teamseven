@@ -157,7 +157,7 @@ export default function ExtractionSummary({ formData, fullExtraction, onProceed 
             <div className="bg-slate-900/50 p-6 rounded-2xl border border-white/5 text-center shadow-inner">
                <p className="text-xs text-slate-500 font-bold uppercase mb-2">Total Estimated Bill (Normalized)</p>
                <p className="text-4xl font-black text-white">
-                 ₹{financials.estimated_cost || formData.total_billed || '0'}
+                 ₹{financials.total_billed_amount || formData.total_billed || '0'}
                </p>
                <p className="text-[10px] text-orange-400/70 mt-2 italic font-medium">Computed based on standard clinical packages</p>
             </div>
@@ -166,7 +166,7 @@ export default function ExtractionSummary({ formData, fullExtraction, onProceed 
                <p className="text-[10px] text-slate-400 font-bold uppercase">Insurer Exposure</p>
                <div className="flex justify-between items-end">
                   <span className="text-xs text-white opacity-60">Covered under Rule 14.b</span>
-                  <span className="text-sm font-bold text-white">₹{financials.estimated_cost || '---'}</span>
+                  <span className="text-sm font-bold text-white">₹{financials.total_billed_amount || '---'}</span>
                </div>
             </div>
           </div>

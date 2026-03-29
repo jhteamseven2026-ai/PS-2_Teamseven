@@ -69,30 +69,8 @@ export async function POST(request) {
     if (apiKey) {
       try {
         if (documentParts.length > 0) {
-           // USER REQUEST: Bypass API and use demo data to auto-fill the pre auth form
-           extractedEntities = {
-             patient: {
-               patient_name: "John Doe",
-               age: "45",
-               gender: "Male",
-               dob: "1979-01-01",
-               contact_number: "9876543210",
-               address: "123 Demo Street, Tech City",
-               id_number: "DEMO-INS-123",
-               employee_id: "EMP-456",
-               company_name: "Demo Corp"
-             },
-             doctor_name: "Dr. Demo Physician",
-             hospital_name: "Demo Care Hospital",
-             diagnosis: "Demo Diagnosis",
-             procedure: "Demo Procedure",
-             icd_code: "D12.3",
-             cpt_code: "C45.6",
-             vitals: {},
-             financial_summary: { total_billed_amount: 50000 },
-             layman_feedback: "Used demo data for extraction as requested. The form is now pre-filled and manually editable.",
-             missing_fields: []
-           };
+           // Call the actual AI extraction engine to process the uploaded documents, getting genuine vitals.
+           extractedEntities = await extractClinicalEntities(documentParts, apiKey, phase, contextHistory);
         } else {
            // Fallback if only the form was uploaded
            extractedEntities = {
@@ -174,6 +152,19 @@ export async function POST(request) {
             
             if (fallbackResult.error) {
                  console.error("Fallback insert also failed:", fallbackResult.error);
+            } else {
+                 // WORKAROUND: Because fhir_data and vitals columns are missing, save them as a stringified log message
+                 const metadataStr = JSON.stringify({
+                     vitals: extractedEntities.vitals || null,
+                     fhir_data: fhirStructure || null,
+                     feedback: extractedEntities.layman_feedback || null,
+                     admission_number: patientHistory?.admission_number || null
+                 });
+                 await supabase.from('logs').insert([{ 
+                     document_id: documentId, 
+                     error_type: 'METADATA', 
+                     message: metadataStr 
+                 }]);
             }
             // Clear extractError so we don't crash the request and block the UI workflow
             extractError = null;

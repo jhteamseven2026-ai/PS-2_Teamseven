@@ -223,6 +223,14 @@ async function main() {
     field(doc, 'Age/Gender', '49 yrs / Male');
     field(doc, 'Contact', '+91-98200-XXXXX');
 
+    sectionTitle(doc, 'Vitals (On Examination)');
+    doc.fontSize(10).font('Helvetica')
+       .text('Blood Pressure: 130/85 mmHg')
+       .text('Heart Rate: 88 bpm')
+       .text('Temperature: 98.6 F')
+       .text('SpO2: 97% on room air')
+       .text('Respiratory Rate: 18 breaths/min');
+
     sectionTitle(doc, 'Prescribing Physician');
     field(doc, 'Doctor', 'Dr. Ananya Rao, MD – General Medicine');
     field(doc, 'Reg. No.', 'MH-29482');

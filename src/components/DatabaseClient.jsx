@@ -41,6 +41,18 @@ export default function DatabaseClient({ extractedData, documents, logs, claimsM
       
       const claim = claimsMap[data.document_id];
       const doc = documents?.find(d => d.id === data.document_id);
+
+      // WORKAROUND: Recover missing schema columns from METADATA logs
+      const metaLog = logs?.find(l => l.document_id === data.document_id && l.error_type === 'METADATA');
+      if (metaLog) {
+         try {
+            const parsedMeta = JSON.parse(metaLog.message);
+            if (parsedMeta.vitals && Object.keys(parsedMeta.vitals).length > 0) groups[pName].vitals = parsedMeta.vitals;
+            if (parsedMeta.fhir_data) groups[pName].fhir_data = parsedMeta.fhir_data;
+            if (parsedMeta.feedback) groups[pName].feedback = parsedMeta.feedback;
+            if (parsedMeta.admission_number) groups[pName].admission_id = parsedMeta.admission_number;
+         } catch(e) {}
+      }
       
       groups[pName].records.push(data);
       if (doc) groups[pName].documents.push(doc);

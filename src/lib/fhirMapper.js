@@ -29,7 +29,7 @@ export function mapToFHIR(extractedData) {
       },
       reasonCode: [
         {
-          text: extractedData.conditions?.[0]?.condition || "Clinical Encounter"
+          text: extractedData.diagnoses?.[0]?.description || "Clinical Encounter"
         }
       ]
     }
@@ -57,8 +57,8 @@ export function mapToFHIR(extractedData) {
   }
 
   // Map Conditions
-  if (extractedData.conditions && Array.isArray(extractedData.conditions)) {
-    extractedData.conditions.forEach((cond, index) => {
+  if (extractedData.diagnoses && Array.isArray(extractedData.diagnoses)) {
+    extractedData.diagnoses.forEach((cond, index) => {
       fhirStructure.entry.push({
         fullUrl: `urn:uuid:condition-${index}`,
         resource: {
@@ -76,11 +76,11 @@ export function mapToFHIR(extractedData) {
             coding: [
               {
                 system: "http://hl7.org/fhir/sid/icd-10",
-                code: cond.icd10_guess,
-                display: cond.condition
+                code: cond.icd_10_code,
+                display: cond.description
               }
             ],
-            text: cond.condition
+            text: cond.description
           }
         }
       });
@@ -102,11 +102,11 @@ export function mapToFHIR(extractedData) {
             coding: [
               {
                 system: "http://www.ama-assn.org/go/cpt",
-                code: proc.cpt_guess,
-                display: proc.procedure
+                code: proc.cpt_code,
+                display: proc.description
               }
             ],
-            text: proc.procedure
+            text: proc.description
           }
         }
       });

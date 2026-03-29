@@ -1,0 +1,99 @@
+{
+  "success": true,
+  "extractedTextPreview": "JILO HEALTH SYSTEM\nOutpatient Services\nMEDICAL PRESCRIPTION\nDate: 2024-11-17\nPatient: John Doe\nAge/Gender: 40 yrs / Male\nContact: +91-98200-XXXXX\nVitals (On Examination)\nBlood Pressure: 130/85 mmHg\nHeart Rate: 88 bpm\nTemperature: 98.6 F\nSpO2: 97% on room air\nRespiratory Rate: 18 breaths/min",
+  "extractedEntities": {
+    "patient": {
+      "patient_name": "John Doe",
+      "dob": null,
+      "gender": "male",
+      "contact_number": "+91-98200-XXXXX",
+      "id_number": null,
+      "insurance_id": null,
+      "admission_date": "2024-11-17",
+      "chief_complaint": null,
+      "estimated_cost": 0
+    },
+    "vitals": {
+      "heart_rate": 88,
+      "blood_pressure": "130/85",
+      "temperature": "98.6 F",
+      "oxygen_saturation": 97,
+      "respiratory_rate": 18
+    },
+    "diagnoses": [],
+    "procedures": [],
+    "lab_results": [],
+    "claims": [],
+    "financial_summary": {
+      "total_billed_amount": 0,
+      "approved_amount": 0,
+      "paid_amount": 0
+    },
+    "insurance_workflow": {
+      "claim_status": "pending"
+    },
+    "layman_feedback": "This document is a prescription from an outpatient visit for John Doe on November 17, 2024, showing his vital signs and medications. It lacks details like specific diagnoses, procedures, or any financial information needed for an insurance claim. For a pre-authorization, you would need more comprehensive documents, including a diagnosis report and itemized billing.",
+    "missing_fields": [
+      "dob",
+      "id_number",
+      "insurance_id",
+      "chief_complaint"
+    ],
+    "extracted_text_preview": "JILO HEALTH SYSTEM\nOutpatient Services\nMEDICAL PRESCRIPTION\nDate: 2024-11-17\nPatient: John Doe\nAge/Gender: 40 yrs / Male\nContact: +91-98200-XXXXX\nVitals (On Examination)\nBlood Pressure: 130/85 mmHg\nHeart Rate: 88 bpm\nTemperature: 98.6 F\nSpO2: 97% on room air\nRespiratory Rate: 18 breaths/min"
+  },
+  "fhirStructure": {
+    "resourceType": "Bundle",
+    "type": "collection",
+    "entry": [
+      {
+        "fullUrl": "urn:uuid:encounter-1",
+        "resource": {
+          "resourceType": "Encounter",
+          "id": "encounter-1",
+          "status": "finished",
+          "class": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+            "code": "IMP",
+            "display": "inpatient encounter"
+          },
+          "subject": {
+            "reference": "urn:uuid:patient-1"
+          },
+          "period": {
+            "start": "2024-11-17",
+            "end": null
+          },
+          "reasonCode": [
+            {
+              "text": "Clinical Encounter"
+            }
+          ]
+        }
+      },
+      {
+        "fullUrl": "urn:uuid:patient-1",
+        "resource": {
+          "resourceType": "Patient",
+          "id": "patient-1",
+          "name": [
+            {
+              "use": "official"
+            }
+          ],
+          "gender": "male",
+          "birthDate": null
+        }
+      }
+    ]
+  },
+  "reconciliationIssues": [],
+  "validationSummary": {
+    "isDiagnosisValid": false,
+    "isBillingJustified": true,
+    "isPaymentCorrect": false
+  },
+  "spatialMap": null,
+  "filledPdfBase64": null,
+  "sourceDocumentBase64": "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DH09+IkfpgMdHs1VL7Jcs1sRy+9k3fKQ5jQcvyrNppUVf20fjZZbhlTL4YjPR0RjOynzf3sNxR2qO4aowVWw/wFkdLFFCmVuZHN0cmVhbQplbmRvYmoKMTEgMCBvYmoKKFBERktpdCkKZW5kb2JqCjEyIDAgb2JqCihQREZLaXQpCmVuZG9iagoxMyAwIG9iagooRDoyMDI2MDMyOTEzNDEwM1opCmVuZG9iagoxMCAwIG9iago8PAovUHJvZHVjZXIgMTEgMCBSCi9DcmVhdG9yIDEyIDAgUgovQ3JlYXRpb25EYXRlIDEzIDAgUgo+PgplbmRvYmoKOSAwIG9iago8PAovVHlwZSAvRm9udAovQmFzZUZvbnQgL0hlbHZldGljYQovU3VidHlwZSAvVHlwZTEKL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcKPj4KZW5kb2JqCjggMCBvYmoKPDwKL1R5cGUgL0ZvbnQKL0Jhc2VGb250IC9IZWx2ZXRpY2EtQm9sZAovU3VidHlwZSAvVHlwZTEKL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcKPj4KZW5kb2JqCjQgMCBvYmoKPDwKPj4KZW5kb2JqCjMgMCBvYmoKPDwKL1R5cGUgL0NhdGFsb2cKL1BhZ2VzIDEgMCBSCi9OYW1lcyAyIDAgUgo+PgplbmRvYmoKMSAwIG9iago8PAovVHlwZSAvUGFnZXMKL0NvdW50IDEKL0tpZHMgWzcgMCBSXQo+PgplbmRvYmoKMiAwIG9iago8PAovRGVzdHMgPDwKICAvTmFtZXMgWwpdCj4+Cj4+CmVuZG9iagp4cmVmCjAgMTQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAyMzMxIDAwMDAwIG4gCjAwMDAwMDIzODggMDAwMDAgbiAKMDAwMDAwMjI2OSAwMDAwMCBuIAowMDAwMDAyMjQ4IDAwMDAwIG4gCjAwMDAwMDAyNTQgMDAwMDAgbiAKMDAwMDAwMDEzNyAwMDAwMCBuIAowMDAwMDAwMDE1IDAwMDAwIG4gCjAwMDAwMDIxNDYgMDAwMDAgbiAKMDAwMDAwMjA0OSAwMDAwMCBuIAowMDAwMDAxOTczIDAwMDAwIG4gCjAwMDAwMDE4ODcgMDAwMDAgbiAKMDAwMDAwMTkxMiAwMDAwMCBuIAowMDAwMDAxOTM3IDAwMDAwIG4gCnRyYWlsZXIKPDwKL1NpemUgMTQKL1Jvb3QgMyAwIFIKL0luZm8gMTAgMCBSCi9JRCBbPGFmZDIyYTIxZTI4NTFiNTliYmEwM2Y0ZTQ0NmFmYTkyPiA8YWZkMjJhMjFlMjg1MWI1OWJiYTAzZjRlNDQ2YWZhOTI+XQo+PgpzdGFydHhyZWYKMjQzNQolJUVPRgo=",
+  "sourceMimeType": "application/pdf"
+}

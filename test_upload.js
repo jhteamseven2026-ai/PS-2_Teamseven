@@ -3,9 +3,9 @@ const fs = require('fs');
 async function testUpload() {
   try {
     const formData = new FormData();
-    const fileBuffer = fs.readFileSync('sample_discharge_summary.pdf');
+    const fileBuffer = fs.readFileSync('prescription.pdf');
     const blob = new Blob([fileBuffer], { type: 'application/pdf' });
-    formData.append('documents', blob, 'sample_discharge_summary.pdf');
+    formData.append('documents', blob, 'prescription.pdf');
 
     console.log('Sending request to API...');
     
@@ -19,7 +19,8 @@ async function testUpload() {
     
     if (response.ok) {
         const result = await response.json();
-        console.log('Success! Extracted Entities:', Object.keys(result.extractedEntities).length);
+        fs.writeFileSync('api_result.json', JSON.stringify(result, null, 2));
+        console.log('Success! Wrote full response to api_result.json');
     } else {
         const text = await response.text();
         console.error('Failed with:', text);
